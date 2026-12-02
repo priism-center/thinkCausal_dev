@@ -307,7 +307,6 @@ mod_analysis_model_server <- function(id, store){
 
         # fit BART model
         show_popup_fitting_BART_waiting(session)
-
         bart_model <- fit_bart(
           .data = store$verified_df,
           .weights = store$column_assignments$weight,
@@ -315,6 +314,7 @@ mod_analysis_model_server <- function(id, store){
           .estimand = store$analysis$model$analysis_model_estimand, # estimand handled latter in post processing
           rct = store$analysis_select_design == 'Completely Randomized Experiment'
         )
+
         store$analysis$model$model <- bart_model
 
         # check common support

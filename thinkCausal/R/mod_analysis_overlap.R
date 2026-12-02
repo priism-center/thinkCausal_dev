@@ -273,7 +273,7 @@ mod_analysis_overlap_server <- function(id, store){
       # calculate pscores
       if(store$analysis_select_design == 'Observational Study (Treatment not Randomized)'){
         p_call <- paste0(treatment_col, '~', paste0(names(X)[3:length(X)], collapse = '+'))
-        pscores <- dbarts::bart2(as.formula(p_call), data = X, seed = 2, combineChains = T)
+        pscores <- dbarts::bart(as.formula(p_call), data = X, seed = 2, combineChains = T)
         pscores <- dbarts::extract(pscores, 'ev')
         pscores <- apply(pscores, 2, mean)
       }else{
