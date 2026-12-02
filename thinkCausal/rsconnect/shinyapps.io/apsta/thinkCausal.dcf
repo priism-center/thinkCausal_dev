@@ -1,11 +1,12 @@
 name: thinkCausal
-title:
+title: thinkCausal
 username:
 account: apsta
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 5224902
-bundleId: 6135974
+bundleId: 11683736
 url: https://apsta.shinyapps.io/thinkCausal/
-when: 1658867695.1842
-lastSyncTime: 1658867695.18422
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: .Rbuildignore|.Rhistory (STSFM6PQ69DY5's conflicted copy 2024-04-09)

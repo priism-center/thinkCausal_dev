@@ -132,11 +132,13 @@ show_popup_learn_common_support <- function(session){
 show_popup_variable_selection_warning <- function(x, session, ns){
   content <- tags$div(
     style = 'margin: auto; text-align: left',
-    h5(glue::glue('Currently, there are {x} avalable covaraites not included in the analysis.')),
-    h5('For observational studies in thinkCausal, include all pre-treatment variables in the analysis.'),
-    h5('The only reasons you should exclude a variable from the analysis are:'),
-    h5('  1. The variable is a post-treatment variable (the variable could be effected by the treatment)'),
-    h5('  2. The variable is an ID variable.'),
+    h5(glue::glue('Currently, there are {x} available covaraites not included in the analysis.')),
+    h5('For observational studies, it is generally good to include all pre-treatment variables in the analysis.'),
+    h5('Reasons that you might exclude a variable:'),
+    h5('  1. The variable is a post-treatment variables (the variable could have been affected by the treatment)'),
+    h5('  2. The variable is an ID variable'),
+    h5('  3. The variable is another version of the treatment variable'),
+    h5('  4. The variable represents the exact same information as others in the dataset (e.g. a single variable with multiple categories and all of those categories are also represented as indicator variables in the dataset).'),
     br(),
     div(
       class = 'backNextContainer',
@@ -146,7 +148,7 @@ show_popup_variable_selection_warning <- function(x, session, ns){
                    label = 'Stay on page and update variable selection'),
       actionButton(inputId = ns('analysis_model_variable_selection_popup_continue'),
                    class = 'nav-btn-focus',
-                   label = glue::glue('Continue: All {x} variables are either post-treatment variables or ID variables')),
+                   label = glue::glue('Continue with my current selection')),
       actionButton(inputId = ns('analysis_model_variable_selection_popup_posttreatment'),
                    class = 'nav-btn-focus',
                    label = 'Learn more about post-treatment variables')

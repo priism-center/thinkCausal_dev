@@ -45,7 +45,7 @@ create_drag_drop_roles <- function(ns, .data, ns_prefix, exclude = NULL, include
         ),
         sortable::add_rank_list(
           input_id = ns(paste0(ns_prefix, "_dragdrop_ID")),
-          text = "ID variable (not included in the analysis):",
+          text = "ID/index variable(s), or completely redundent variables (correlation of 1):",
           labels = auto_columns$ID,
           options = sortable::sortable_options(multiDrag = TRUE)
         )
